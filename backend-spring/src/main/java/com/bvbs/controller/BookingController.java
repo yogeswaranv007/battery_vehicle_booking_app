@@ -34,13 +34,13 @@ public class BookingController {
         return ResponseEntity.ok(bookingService.getMyBookings(userPrincipal.getId()));
     }
 
-    @GetMapping
+    @GetMapping({"", "/"})
     public ResponseEntity<List<Booking>> getAllBookings(@AuthenticationPrincipal UserPrincipal userPrincipal,
                                                         @RequestParam(value = "date", required = false) String date) {
         return ResponseEntity.ok(bookingService.getBookingsForAdminOrWatchman(userPrincipal.getUser().getRole(), date));
     }
 
-    @PostMapping
+    @PostMapping({"", "/"})
     public ResponseEntity<Booking> createBooking(@RequestBody BookingCreateRequest request,
                                                  @AuthenticationPrincipal UserPrincipal userPrincipal) {
         if (userPrincipal == null) {
