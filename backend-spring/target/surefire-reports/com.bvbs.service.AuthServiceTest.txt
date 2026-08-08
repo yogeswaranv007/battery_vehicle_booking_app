@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.bvbs.service.AuthServiceTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.970 s -- in com.bvbs.service.AuthServiceTest
