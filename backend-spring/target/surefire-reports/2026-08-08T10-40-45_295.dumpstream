@@ -1,5 +1,0 @@
-# Created at 2026-08-08T10:40:49.708
-Boot Manifest-JAR contains absolute paths in classpath 'd:\project\bvbs\battery_vehicle_booking_app\backend-spring\target\test-classes'
-Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
-'other' has different root
-
