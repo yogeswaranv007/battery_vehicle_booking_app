@@ -19,18 +19,23 @@ import java.time.format.DateTimeParseException;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import com.bvbs.repository.UserRepository;
+
 @Service
 public class BookingService {
 
     private final BookingRepository bookingRepository;
     private final LocationRepository locationRepository;
+    private final UserRepository userRepository;
     private final AuditLogService auditLogService;
 
     public BookingService(BookingRepository bookingRepository,
                           LocationRepository locationRepository,
+                          UserRepository userRepository,
                           AuditLogService auditLogService) {
         this.bookingRepository = bookingRepository;
         this.locationRepository = locationRepository;
+        this.userRepository = userRepository;
         this.auditLogService = auditLogService;
     }
 
@@ -126,9 +131,12 @@ public class BookingService {
             throw new ApiException(HttpStatus.BAD_REQUEST, "Route unavailable at this time", "The same route (from and to locations) is already booked at this time. Please choose a different time or route.");
         }
 
-        Booking booking = new Booking(user, bookingDate, time, fromPlace, destination);
+        User managedUser = userRepository.findById(user.getId())
+                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "User not found"));
+
+        Booking booking = new Booking(managedUser, bookingDate, time, fromPlace, destination);
         booking.setStatus("pending");
-        booking.addActionHistory("created", user, "Booking created by " + (user.getName() != null ? user.getName() : user.getEmail()));
+        booking.addActionHistory("created", managedUser, "Booking created by " + (managedUser.getName() != null ? managedUser.getName() : managedUser.getEmail()));
 
         booking = bookingRepository.save(booking);
 

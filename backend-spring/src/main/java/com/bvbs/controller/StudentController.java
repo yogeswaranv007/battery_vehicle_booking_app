@@ -2,6 +2,7 @@ package com.bvbs.controller;
 
 import com.bvbs.dto.request.BookingCreateRequest;
 import com.bvbs.entity.Booking;
+import com.bvbs.exception.ApiException;
 import com.bvbs.security.UserPrincipal;
 import com.bvbs.service.BookingService;
 import org.springframework.http.HttpStatus;
@@ -26,6 +27,9 @@ public class StudentController {
     @PostMapping("/bookings")
     public ResponseEntity<Booking> createBooking(@RequestBody BookingCreateRequest request,
                                                  @AuthenticationPrincipal UserPrincipal userPrincipal) {
+        if (userPrincipal == null) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Unauthorized", "Please log in to create a booking");
+        }
         Booking booking = bookingService.createBooking(request, userPrincipal.getUser());
         return new ResponseEntity<>(booking, HttpStatus.CREATED);
     }
